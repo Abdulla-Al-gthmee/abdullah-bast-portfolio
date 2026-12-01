@@ -1,0 +1,28 @@
+{
+  "architecture": "MobileNetV3 Small",
+  "input_size": 192,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "labels": [
+    "metal",
+    "plastic",
+    "glass",
+    "paper"
+  ],
+  "threshold": 0.9,
+  "thresholds": {
+    "metal": 0.85,
+    "plastic": 0.8,
+    "glass": 0.65,
+    "paper": 0.65
+  },
+  "margin": 0.36
+}

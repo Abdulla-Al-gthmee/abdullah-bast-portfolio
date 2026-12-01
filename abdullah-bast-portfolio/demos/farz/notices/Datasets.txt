@@ -1,0 +1,42 @@
+TrashNet, by Gary Thung and Mindy Yang, MIT.
+https://github.com/garythung/trashnet
+The four demos are resized held-out photographs from TrashNet.
+Exact original filenames are in model/evaluation.json.
+
+Garbage Classification (12 classes), by Mostafa Abla.
+https://www.kaggle.com/datasets/mostafaabla/garbage-classification
+See the dataset page for its stated licensing and original image rights.
+The dataset archives are not included with this project.
+
+Real-World Waste Classification Dataset (5 class), by Tuhana Sinan,
+Sümeyye Berfin Korkmaz, and Büşra Betül Poslu, CC BY 4.0.
+https://www.kaggle.com/datasets/tuhanasinan/real-world-waste-classification-dataset-5-class
+Capture days per material were split across training, validation, and field evaluation. The paper folder was manually
+reviewed to distinguish paper from cardboard and ambiguous packaging.
+
+RealWaste, Sam Single, Md Akram Hossain, and others (CC BY 4.0).
+https://archive.ics.uci.edu/dataset/908/realwaste
+Material folders used for supplementary training.
+
+Recyclable and Household Waste Classification, Alistair King.
+https://www.kaggle.com/datasets/alistairking/recyclable-and-household-waste-classification
+Selected metal, plastic, glass and paper subcategories used for training.
+Refer to the dataset page and archive readme for usage terms.
+
+Materials in Context Database (MINC-2500), Sean Bell, Paul Upchurch,
+Noah Snavely, and Kavita Bala, CVPR 2015.
+https://opensurfaces.cs.cornell.edu/publications/minc/
+Pre-extracted material patches used as supplementary training inputs.
+
+The Garbage Dataset (Garbage Classification v2), Suman Kunwar et al. (MIT).
+https://www.kaggle.com/datasets/sumn2u/garbage-classification-v2
+The original archive folders supply additional training images.
+
+Waste Recycling Plant Dataset (WaRP), Dmitry Yudin et al. (CC0 on Kaggle).
+https://github.com/AIRI-Institute/WaRP
+Selected WaRP-C training crops supply plastic, metal and glass images.
+
+Drinking Waste Classification, Arkadiy Serezhkin (CC0 on Kaggle).
+https://www.kaggle.com/datasets/arkadiyhacks/drinking-waste-classification
+Raw photographs used for the additional held-out evaluation. Detected
+duplicates with previous sources, including TrashNet, were excluded.

@@ -1,0 +1,13 @@
+{
+  "_ملاحظة": "هذا الملف للعرض فقط: الاسم العربي ونوع الرسم لكل سمكة، وصورة حقيقية اختيارية. قاعدة البيانات تحتفظ بالأسماء الإنجليزية كما هي. مفتاح كل سطر هو الاسم الإنجليزي بأحرف صغيرة. kind أحد: tuna, grouper, sardine, oval, jack, long. photo اسم ملف داخل web/media/fish/ (مثلاً tuna.jpg). إن لم تضف photo يُرسم الشكل تلقائياً.",
+  "thamad":  { "ar": "ثمد",   "kind": "jack" },
+  "deirak":  { "ar": "ديرك",  "kind": "long" },
+  "tuna":    { "ar": "تونة",  "kind": "tuna" },
+  "bayad":   { "ar": "بياض",  "kind": "long" },
+  "hamour":  { "ar": "هامور", "kind": "grouper" },
+  "sardine": { "ar": "سردين", "kind": "sardine" },
+  "safi":    { "ar": "صافي",  "kind": "oval" },
+  "shaari":  { "ar": "شعري",  "kind": "oval" },
+  "jahsh":   { "ar": "جحش",   "kind": "jack" },
+  "baga":    { "ar": "باقا",  "kind": "oval" }
+}

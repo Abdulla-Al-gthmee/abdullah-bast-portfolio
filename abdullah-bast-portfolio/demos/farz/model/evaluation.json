@@ -1,0 +1,439 @@
+{
+  "training_data": {
+    "non_augmented_per_material": {
+      "metal": 6117,
+      "plastic": 15512,
+      "glass": 6515,
+      "paper": 5742
+    },
+    "augmentation_per_material": {
+      "metal": 9883,
+      "plastic": 488,
+      "glass": 9485,
+      "paper": 10258
+    },
+    "samples_per_material": {
+      "metal": 16000,
+      "plastic": 16000,
+      "glass": 16000,
+      "paper": 16000
+    },
+    "included_source_inputs": {
+      "garbage12": 3498,
+      "minc": 10000,
+      "household": 6564,
+      "realwaste": 2631,
+      "gd": 2588,
+      "campus": 992,
+      "warp": 8003,
+      "trashnet": 1809
+    },
+    "total_material_training_samples": 64000,
+    "review_examples": 2199
+  },
+  "class_temperature": 0.95,
+  "scope_temperature": 1.6500000000000001,
+  "test": {
+    "images": 1031,
+    "in_scope": 654,
+    "out_of_scope": 377,
+    "top1_inside_accuracy": 0.9449541568756104,
+    "accepted_total": 537,
+    "accepted_correct": 520,
+    "accepted_accuracy_including_out_of_scope": 0.968342661857605,
+    "in_scope_coverage": 0.8134556412696838,
+    "out_of_scope_rejection": 0.9867374300956726,
+    "confusion_labels": [
+      "metal",
+      "plastic",
+      "glass",
+      "paper",
+      "review"
+    ],
+    "confusion_actual_rows": [
+      [
+        64,
+        0,
+        3,
+        0,
+        40
+      ],
+      [
+        0,
+        71,
+        5,
+        1,
+        44
+      ],
+      [
+        2,
+        1,
+        253,
+        0,
+        24
+      ],
+      [
+        0,
+        0,
+        0,
+        132,
+        14
+      ],
+      [
+        0,
+        0,
+        1,
+        4,
+        372
+      ]
+    ],
+    "per_class_top1": {
+      "metal": {
+        "images": 107,
+        "correct": 99,
+        "accepted": 67
+      },
+      "plastic": {
+        "images": 121,
+        "correct": 105,
+        "accepted": 77
+      },
+      "glass": {
+        "images": 280,
+        "correct": 268,
+        "accepted": 256
+      },
+      "paper": {
+        "images": 146,
+        "correct": 146,
+        "accepted": 132
+      }
+    }
+  },
+  "sample_paths": {
+    "metal": "trashnet/dataset-resized/metal/metal31.jpg",
+    "plastic": "trashnet/dataset-resized/plastic/plastic365.jpg",
+    "glass": "trashnet/dataset-resized/glass/glass311.jpg",
+    "paper": "trashnet/dataset-resized/paper/paper341.jpg"
+  },
+  "field_test": {
+    "images": 339,
+    "in_scope": 265,
+    "out_of_scope": 74,
+    "top1_inside_accuracy": 0.7811321020126343,
+    "accepted_total": 151,
+    "accepted_correct": 140,
+    "accepted_accuracy_including_out_of_scope": 0.9271523356437683,
+    "in_scope_coverage": 0.5698113441467285,
+    "out_of_scope_rejection": 1.0,
+    "confusion_labels": [
+      "metal",
+      "plastic",
+      "glass",
+      "paper",
+      "review"
+    ],
+    "confusion_actual_rows": [
+      [
+        55,
+        3,
+        0,
+        0,
+        39
+      ],
+      [
+        1,
+        22,
+        0,
+        2,
+        24
+      ],
+      [
+        3,
+        1,
+        56,
+        0,
+        34
+      ],
+      [
+        0,
+        1,
+        0,
+        7,
+        17
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        74
+      ]
+    ],
+    "per_class_top1": {
+      "metal": {
+        "images": 97,
+        "correct": 77,
+        "accepted": 58
+      },
+      "plastic": {
+        "images": 49,
+        "correct": 40,
+        "accepted": 25
+      },
+      "glass": {
+        "images": 94,
+        "correct": 70,
+        "accepted": 60
+      },
+      "paper": {
+        "images": 25,
+        "correct": 20,
+        "accepted": 8
+      }
+    }
+  },
+  "large_head_fraction": 0.4,
+  "comparison": {
+    "previous_source_inputs": {
+      "metal": 5261,
+      "plastic": 7536,
+      "glass": 5486,
+      "paper": 5012
+    },
+    "previous_training_samples": 56000,
+    "previous_field_test": {
+      "images": 339,
+      "in_scope": 265,
+      "out_of_scope": 74,
+      "top1_inside_accuracy": 0.7660377621650696,
+      "accepted_total": 149,
+      "accepted_correct": 138,
+      "accepted_accuracy_including_out_of_scope": 0.926174521446228,
+      "in_scope_coverage": 0.5622641444206238,
+      "out_of_scope_rejection": 1.0,
+      "confusion_labels": [
+        "metal",
+        "plastic",
+        "glass",
+        "paper",
+        "review"
+      ],
+      "confusion_actual_rows": [
+        [
+          52,
+          3,
+          0,
+          0,
+          42
+        ],
+        [
+          1,
+          23,
+          0,
+          2,
+          23
+        ],
+        [
+          3,
+          1,
+          56,
+          0,
+          34
+        ],
+        [
+          0,
+          1,
+          0,
+          7,
+          17
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          74
+        ]
+      ],
+      "per_class_top1": {
+        "metal": {
+          "images": 97,
+          "correct": 74,
+          "accepted": 55
+        },
+        "plastic": {
+          "images": 49,
+          "correct": 40,
+          "accepted": 26
+        },
+        "glass": {
+          "images": 94,
+          "correct": 70,
+          "accepted": 60
+        },
+        "paper": {
+          "images": 25,
+          "correct": 19,
+          "accepted": 8
+        }
+      }
+    },
+    "drinking_waste": {
+      "candidate": {
+        "images": 1500,
+        "in_scope": 1500,
+        "out_of_scope": 0,
+        "top1_inside_accuracy": 0.4346666634082794,
+        "accepted_total": 375,
+        "accepted_correct": 224,
+        "accepted_accuracy_including_out_of_scope": 0.5973333120346069,
+        "in_scope_coverage": 0.25,
+        "out_of_scope_rejection": null,
+        "confusion_labels": [
+          "metal",
+          "plastic",
+          "glass",
+          "paper",
+          "review"
+        ],
+        "confusion_actual_rows": [
+          [
+            21,
+            23,
+            2,
+            5,
+            449
+          ],
+          [
+            7,
+            153,
+            4,
+            9,
+            327
+          ],
+          [
+            5,
+            83,
+            50,
+            13,
+            349
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "per_class_top1": {
+          "metal": {
+            "images": 500,
+            "correct": 188,
+            "accepted": 51
+          },
+          "plastic": {
+            "images": 500,
+            "correct": 366,
+            "accepted": 173
+          },
+          "glass": {
+            "images": 500,
+            "correct": 98,
+            "accepted": 151
+          },
+          "paper": {
+            "images": 0,
+            "correct": 0,
+            "accepted": 0
+          }
+        }
+      },
+      "reference": {
+        "images": 1500,
+        "in_scope": 1500,
+        "out_of_scope": 0,
+        "top1_inside_accuracy": 0.42399999499320984,
+        "accepted_total": 358,
+        "accepted_correct": 213,
+        "accepted_accuracy_including_out_of_scope": 0.5949720740318298,
+        "in_scope_coverage": 0.23866666853427887,
+        "out_of_scope_rejection": null,
+        "confusion_labels": [
+          "metal",
+          "plastic",
+          "glass",
+          "paper",
+          "review"
+        ],
+        "confusion_actual_rows": [
+          [
+            25,
+            33,
+            2,
+            1,
+            439
+          ],
+          [
+            7,
+            148,
+            3,
+            6,
+            336
+          ],
+          [
+            10,
+            76,
+            40,
+            7,
+            367
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "per_class_top1": {
+          "metal": {
+            "images": 500,
+            "correct": 181,
+            "accepted": 61
+          },
+          "plastic": {
+            "images": 500,
+            "correct": 381,
+            "accepted": 164
+          },
+          "glass": {
+            "images": 500,
+            "correct": 74,
+            "accepted": 133
+          },
+          "paper": {
+            "images": 0,
+            "correct": 0,
+            "accepted": 0
+          }
+        }
+      }
+    }
+  }
+}

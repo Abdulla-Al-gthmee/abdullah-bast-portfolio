@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="تعرّف على المعدن والبلاستيك والزجاج والورق من صورة باستخدام نموذج CNN يعمل على جهازك.">
+  <meta name="theme-color" content="#f5f7f3">
+  <title>فَرْز | التصنيف الذكي للنفايات</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/tajawal-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=materials-3">
+  <script type="module" src="./app.js?v=materials-3"></script>
+</head>
+<body>
+  <a href="#classify" class="skip">انتقل إلى التصنيف</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="فَرْز، الرئيسية">
+        <span class="brand-icon" data-icon="brand"></span><span>فَرْز<span class="brand-dot">.</span></span>
+      </a>
+      <nav aria-label="التنقل الرئيسي">
+        <a href="#classify" class="nav-current">التصنيف</a>
+        <a href="#guide">دليل الفرز</a>
+        <a href="#smart-bin">السلة الذكية</a>
+      </nav>
+      <span class="local-chip"><span data-icon="shield"></span>معالجة على جهازك</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-visual" aria-hidden="true">
+        <img src="./assets/materials-hero.webp" width="1200" height="675" alt="" fetchpriority="high">
+        <div class="hero-frame"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="hero-content">
+        <h1 id="hero-title">التصنيف الذكي<br> للنفايات</h1>
+        <p>صوّر قطعة واحدة لتعرف مادتها. يتعرّف فَرْز على المعدن والبلاستيك والزجاج والورق.</p>
+        <a class="hero-cta" href="#classify"><span data-icon="scan"></span>ابدأ التصنيف</a>
+      </div>
+    </section>
+
+    <section class="workspace" id="classify" aria-labelledby="classify-title">
+      <div class="section-head">
+        <div><h2 id="classify-title">صنّف قطعة نفايات</h2><p>التقط صورة أو ارفعها من جهازك للتحليل.</p></div>
+        <span class="model-chip"><span data-icon="cpu"></span><bdi>MobileNetV3 CNN</bdi></span>
+      </div>
+      <div class="work-grid">
+        <article class="panel upload-panel">
+          <div class="panel-head"><span class="panel-icon" data-icon="image"></span><div><h3>صورة النفاية</h3><p>قرّب الكاميرا حتى تظهر قطعة واحدة بوضوح.</p></div></div>
+          <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <div id="drop-zone" class="drop-zone">
+            <button id="drop-button" class="drop-button" type="button">
+              <span class="drop-icon" data-icon="upload"></span>
+              <strong>اسحب الصورة هنا أو اضغط للاختيار</strong>
+              <small><bdi>JPG، PNG، WebP</bdi> حتى <bdi>10 MB</bdi></small>
+            </button>
+            <img id="preview-image" alt="صورة النفاية المختارة" hidden>
+            <span id="file-label" class="file-label" dir="auto" hidden></span>
+            <button id="remove-image" class="remove-image" type="button" aria-label="إزالة الصورة" title="إزالة الصورة" hidden><span data-icon="close"></span></button>
+          </div>
+          <div class="upload-actions">
+            <button class="button primary" id="upload-button" type="button"><span data-icon="upload"></span>رفع صورة</button>
+            <button class="button secondary" id="camera-button" type="button"><span data-icon="camera"></span>فتح الكاميرا</button>
+          </div>
+          <p class="upload-error" id="upload-error" role="alert" hidden></p>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="panel-head"><span class="panel-icon" data-icon="scan"></span><div><h3>نتيجة التصنيف</h3><p>المادة التي تعرّف عليها النموذج والحاوية المناسبة.</p></div></div>
+          <div id="result-status" class="result-body" aria-live="polite" aria-atomic="true">
+            <div class="result-empty">
+              <span class="empty-icon" data-icon="scan-image"></span>
+              <strong>بانتظار صورة</strong>
+              <p>ستظهر نتيجة التحليل هنا.</p>
+            </div>
+          </div>
+          <p id="privacy-note" class="privacy-line"><span data-icon="lock"></span>تبقى صورك في متصفحك.</p>
+        </article>
+      </div>
+      <div class="samples" aria-label="صور تجريبية">
+        <span class="samples-label">جرّب صورة جاهزة</span>
+        <button class="sample" type="button" data-sample="metal"><img src="./assets/sample-metal.jpg?v=materials-3" width="35" height="35" alt="">معدن</button>
+        <button class="sample" type="button" data-sample="plastic"><img src="./assets/sample-plastic.jpg?v=materials-3" width="35" height="35" alt="">بلاستيك</button>
+        <button class="sample" type="button" data-sample="glass"><img src="./assets/sample-glass.jpg?v=materials-3" width="35" height="35" alt="">زجاج</button>
+        <button class="sample" type="button" data-sample="paper"><img src="./assets/sample-paper.jpg?v=materials-3" width="35" height="35" alt="">ورق</button>
+      </div>
+    </section>
+
+    <section id="guide" class="guide" aria-labelledby="guide-title">
+      <div class="section-head"><div><h2 id="guide-title">دليل الفرز</h2><p>المواد الأربع التي يستطيع فَرْز التعرّف عليها.</p></div></div>
+      <div class="guide-grid">
+        <article class="guide-card metal">
+          <span class="guide-icon" data-icon="metal"></span>
+          <div><h3>المعدن</h3><p>علب المشروبات والأغذية المعدنية.</p></div>
+        </article>
+        <article class="guide-card plastic">
+          <span class="guide-icon" data-icon="plastic"></span>
+          <div><h3>البلاستيك</h3><p>قوارير المياه والعبوات البلاستيكية.</p></div>
+        </article>
+        <article class="guide-card glass">
+          <span class="guide-icon" data-icon="glass"></span>
+          <div><h3>الزجاج</h3><p>القوارير والمرطبانات الزجاجية.</p></div>
+        </article>
+        <article class="guide-card paper">
+          <span class="guide-icon" data-icon="paper"></span>
+          <div><h3>الورق</h3><p>أوراق الكتابة والصحف والمجلات.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="smart-bin" class="bin-panel" aria-labelledby="bin-title">
+      <div class="bin-info">
+        <span class="panel-icon" data-icon="trash"></span>
+        <div><h2 id="bin-title">محاكاة السلة الذكية</h2><p>عند اكتمال التحليل بنتيجة واضحة، تضيء الحاوية المقترحة هنا.</p></div>
+      </div>
+      <div class="bin-lanes" aria-label="حالة الحاويات">
+        <div class="bin-lane metal" data-bin="metal"><span data-icon="metal"></span><b>المعدن</b><small>مغلقة</small></div>
+        <div class="bin-lane plastic" data-bin="plastic"><span data-icon="plastic"></span><b>البلاستيك</b><small>مغلقة</small></div>
+        <div class="bin-lane glass" data-bin="glass"><span data-icon="glass"></span><b>الزجاج</b><small>مغلقة</small></div>
+        <div class="bin-lane paper" data-bin="paper"><span data-icon="paper"></span><b>الورق</b><small>مغلقة</small></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner"><span class="footer-brand"><span data-icon="brand"></span> فَرْز</span></div></footer>
+
+  <dialog id="camera-dialog" aria-labelledby="camera-title">
+    <div class="dialog-content">
+      <div class="dialog-heading"><h2 id="camera-title">التقاط صورة</h2><button class="icon-button" id="close-camera" type="button" aria-label="إغلاق الكاميرا"><span data-icon="close"></span></button></div>
+      <div class="camera-stage"><video id="camera-video" playsinline muted autoplay></video><p id="camera-message" role="status">بانتظار إذن الكاميرا…</p></div>
+      <button class="button primary" id="capture-image" type="button" disabled><span data-icon="camera"></span>التقاط وتحليل</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سوق السمك — المكلا</title>
+<meta name="description" content="سوق السمك في المكلا: أسعار اليوم، الكميات المتاحة، وتسجيل المبيعات لكل بائع، بأدوار للعميل والبائع والموظف والمدير.">
+<meta name="theme-color" content="#041c28">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Readex+Pro:wght@300..700&amp;display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="is-boot">
+<a class="skip" id="skip" href="#view">انتقل إلى المحتوى</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="school" id="school" aria-hidden="true"></div>
+
+<p class="runtime-loading" role="status">جارٍ تشغيل سوق السمك…</p>
+<noscript><p class="nojs">الموقع يحتاج جافاسكربت ليعمل. فعّله في المتصفح ثم أعد تحميل الصفحة.</p></noscript>
+
+<!-- ============================================================ LOGIN -->
+<main id="login" class="login on-dark" aria-labelledby="gateTitle">
+  <section class="login-copy">
+    <h1 class="wordmark"><span class="w" data-i="0">سوق</span> <span class="w" data-i="1">السمك</span></h1>
+    <p class="place rise" data-i="3">المكلا، على ساحل حضرموت</p>
+    <p class="tagline rise" data-i="4">من القارب إلى الميزان إلى الإيصال. كل كيلو يُباع في السوق يُسجَّل باسم بائعه.</p>
+    <p class="pulse rise" data-i="5" id="pulse" aria-live="polite"></p>
+  </section>
+
+  <section class="gate rise" data-i="2" aria-labelledby="gateTitle">
+    <div class="gate-brand">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5366"/><stop offset="1" stop-color="#041c28"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#mk)"/><circle cx="46" cy="18" r="6" fill="#e8962e"/><path d="M29 10v33H11z" fill="#f3f8f9"/><path d="M32 20v23h17z" fill="#bfe0e4"/><path d="M9 45h46l-6 7H15z" fill="#e8962e"/><path d="M7 57q6.5-4 13 0t13 0 13 0 13 0" fill="none" stroke="#12a3ad" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div><b>بوابة السوق</b><span>ادخل بحسابك أو تصفّح كزائر</span></div>
+    </div>
+
+    <h2 class="gate-title" id="gateTitle">تسجيل الدخول</h2>
+    <p id="localStatus" class="gnote" role="status">جارٍ تجهيز بيانات التجربة…</p>
+    <form id="loginForm" novalidate>
+      <div class="gfield">
+        <label for="lu">اسم المستخدم</label>
+        <div class="gin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          <input id="lu" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" placeholder="manager" required>
+        </div>
+      </div>
+      <div class="gfield">
+        <label for="lp">كلمة المرور</label>
+        <div class="gin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+          <input id="lp" name="password" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••••••" required>
+          <button class="pwt" id="pwToggle" type="button" aria-pressed="false" aria-label="إظهار كلمة المرور">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="gerr" id="loginErr" role="alert"></p>
+      <button class="btn btn-go btn-block" id="loginGo" type="submit">دخول</button>
+    </form>
+
+    <div class="or" aria-hidden="true"><span>أو</span></div>
+    <button class="btn btn-glass btn-block" id="guestGo" type="button">تصفّح كزائر بلا حساب</button>
+    <p class="gnote">الزائر يرى الأسماك والأسعار والكميات ويحسب تكلفة طلبه. لا يرى البائعين ولا المبيعات.</p>
+
+    <div class="demo" id="demoBox" hidden>
+      <p class="demo-title" id="demoTitle">حسابات التجربة (لا تستخدمها في بيئة حقيقية)</p>
+      <div class="demo-grid" id="demoList" role="group" aria-labelledby="demoTitle"></div>
+    </div>
+  </section>
+
+  <footer class="board" aria-label="أسعار اليوم" id="board" hidden>
+    <span class="board-label">أسعار اليوم</span>
+    <div class="board-track"><ul id="boardList"></ul></div>
+  </footer>
+</main>
+
+<!-- ============================================================ APP -->
+<div id="app" class="app" hidden>
+  <aside class="rail on-dark" id="rail">
+    <div class="rail-brand">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0d5366"/><circle cx="46" cy="18" r="6" fill="#e8962e"/><path d="M29 10v33H11z" fill="#f3f8f9"/><path d="M32 20v23h17z" fill="#bfe0e4"/><path d="M9 45h46l-6 7H15z" fill="#e8962e"/><path d="M7 57q6.5-4 13 0t13 0 13 0 13 0" fill="none" stroke="#12a3ad" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div><b>سوق السمك</b><span>المكلا</span></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="الأقسام"></nav>
+    <div class="rail-foot" id="railFoot"></div>
+  </aside>
+
+  <main class="stage" id="main">
+    <header class="topbar">
+      <div class="top-title">
+        <h1 id="viewTitle"></h1>
+        <p id="viewSub"></p>
+      </div>
+      <div class="top-tools" id="topTools"></div>
+    </header>
+    <div id="view" class="view" tabindex="-1" role="region" aria-labelledby="viewTitle"></div>
+  </main>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script src="js/dom.js"></script>
+<script src="js/local-transport.js"></script>
+<script src="js/api.js"></script>
+<script src="js/sea.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/fishart.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/view-market.js"></script>
+<script src="js/view-sell.js"></script>
+<script src="js/view-people.js"></script>
+<script src="js/view-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
